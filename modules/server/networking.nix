@@ -1,13 +1,15 @@
-{ config, lib, pkgs, ... }:
-
+# Static addressing on a bridge (br0) so the libvirt VM shares the LAN.
+# 80/443 are opened in caddy.nix, 22 by openssh.nix.
 {
   networking = {
-    hostName = "server";
     useDHCP = false;
     networkmanager.enable = false;
     tempAddresses = "disabled";
 
-    interfaces.enp6s0 = {
+    # enp6s0 becomes a port on the bridge and carries no IP itself
+    bridges.br0.interfaces = [ "enp6s0" ];
+
+    interfaces.br0 = {
       ipv4.addresses = [{
         address = "192.168.1.169";
         prefixLength = 24;
@@ -20,11 +22,11 @@
 
     defaultGateway = {
       address = "192.168.1.1";
-      interface = "enp6s0";
+      interface = "br0";
     };
     defaultGateway6 = {
       address = "fe80::962a:6fff:fed0:1ca3";
-      interface = "enp6s0";
+      interface = "br0";
     };
 
     nameservers = [
@@ -36,7 +38,7 @@
 
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 80 443 ];
+      allowedTCPPorts = [ 8086 8443 ];
     };
   };
 }

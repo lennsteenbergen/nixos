@@ -58,17 +58,19 @@ let
 
   envHosts = lib.mergeAttrsList (lib.mapAttrsToList mkEnvHosts envs);
 
+  proxy = target: { extraConfig = "reverse_proxy ${target}"; };
+
   extraHosts = {
-    "somtoday.${domain}".extraConfig = ''
-      reverse_proxy localhost:8080
-    '';
+    # Pinned build served on the bare domain
+    "${domain}" = site "${root}/nightly/Leerling_2.28.0_18-11-2026";
+
+    "somtoday.${domain}" = proxy "localhost:8080";
+    "graphql.${domain}"  = proxy "127.0.0.1:4000";
+    "api.${domain}"      = proxy "127.0.0.1:8090";
+    "auth.${domain}"     = proxy "127.0.0.1:8091";
   };
 in
 {
-  services.caddy = {
-    enable = true;
-    virtualHosts = envHosts // extraHosts;
-  };
-
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  # Caddy itself is enabled in caddy.nix
+  services.caddy.virtualHosts = envHosts // extraHosts;
 }

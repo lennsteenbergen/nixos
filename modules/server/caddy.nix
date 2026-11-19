@@ -1,4 +1,8 @@
-{ config, lib, pkgs, ... }:
+# Base Caddy config and the lennsteenbergen.* sites without a module of their
+# own. Other modules add their vhosts next to their service:
+#   continuwuity, copyparty, gitlab, stirlingpdf, uptimekuma, vaultwarden
+#   somtoday.nix -> everything on nontoday.nl
+{ lib, ... }:
 
 {
   services.caddy = {
@@ -10,6 +14,7 @@
         root * /home/lennsteenbergen/site
         file_server
         encode zstd gzip
+        redir /organisaties.json https://raw.githubusercontent.com/NONtoday/organisaties.json/refs/heads/main/organisaties.json 302
       '';
 
       "www.lennsteenbergen.com, lennsteenbergen.nl, www.lennsteenbergen.nl, lennsteenbergen.dev, www.lennsteenbergen.dev".extraConfig = ''
@@ -22,35 +27,40 @@
         encode zstd gzip
       '';
 
-      "nightly.nontoday.nl".extraConfig = ''
-      root * /home/lennsteenbergen/nightly
-      encode zstd gzip
-      try_files {path} /index.html
-      file_server
+      "whatsapp.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:29318
       '';
 
-      "acceptatie.nontoday.nl".extraConfig = ''
-      root * /home/lennsteenbergen/acceptatie
-      encode zstd gzip
-      try_files {path} /index.html
-      file_server
+      "ci.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:30080
       '';
-      "nontoday.nl".extraConfig = ''
-        reverse_proxy 127.0.0.1:7575
+
+      "api.lennsteenbergen.com".extraConfig = ''
+        log {
+          output stderr
+          level INFO
+        }
+        reverse_proxy https://api.somtoday.nl
       '';
-      "api.nontoday.nl".extraConfig = ''
-        reverse_proxy 127.0.0.1:8090
-      '';
-      "auth.nontoday.nl".extraConfig = ''
-        reverse_proxy 127.0.0.1:8091
+
+      "sts.ad.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy https://192.168.1.178 {
+          header_up Host {host}
+          transport http {
+            tls_insecure_skip_verify
+            tls_server_name sts.ad.lennsteenbergen.com
+          }
+        }
       '';
     };
   };
 
+  # Caddy serves files out of /home/lennsteenbergen
   users.users.lennsteenbergen.homeMode = "711";
   systemd.services.caddy.serviceConfig.ProtectHome = lib.mkForce false;
 
-  networking.firewall.allowedTCPPorts = [ 80 443 8080 8081 ];
-  networking.firewall.allowedUDPPorts = [ 443 8080 8081 ]; # HTTP/3
+  networking.firewall = {
+    allowedTCPPorts = [ 80 443 8080 8081 ];
+    allowedUDPPorts = [ 443 8080 8081 ]; # 443/udp = HTTP/3
+  };
 }
-

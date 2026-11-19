@@ -1,5 +1,4 @@
-
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   systemd.services.mc-newnewserver = {

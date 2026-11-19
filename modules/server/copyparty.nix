@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, ... }:
 
 {
   sops = {
@@ -15,10 +15,10 @@
     enable = true;
 
     settings = {
-      i = "127.0.0.1";   
+      i = "127.0.0.1";
       p = [ 3923 ];
-      e2dsa = true;      
-      e2ts = true;       
+      e2dsa = true;
+      e2ts = true;
     };
 
     accounts.lennsteenbergen.passwordFile = config.sops.secrets.copyparty-lennsteenbergen.path;
@@ -29,7 +29,7 @@
         r = "*";
         A = [ "lennsteenbergen" ];
       };
-    };  
+    };
   };
 
   systemd.tmpfiles.rules = [

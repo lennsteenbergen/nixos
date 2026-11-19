@@ -1,4 +1,3 @@
-
 {
   description = "Lenn's NixOS system configs";
 
@@ -20,44 +19,49 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
-  outputs = { self, nixpkgs, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }: {
-    nixosConfigurations = {
-      thinkpad-nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit spicetify-nix; };
-        modules = [
-          ./hosts/thinkpad-nixos/configuration.nix
-          sops-nix.nixosModules.sops
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit spicetify-nix helium; };
-            home-manager.users.lennsteenbergen = import ./home;
-          }
-        ];
-      };
-
-      server = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./hosts/server/configuration.nix
-          copyparty.nixosModules.default
-          { nixpkgs.overlays = [ copyparty.overlays.default ]; }
-          sops-nix.nixosModules.sops
-        ];
-      };
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
+  outputs = { nixpkgs, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }:
+    let
+      system = "x86_64-linux";
+    in
+    {
+      nixosConfigurations = {
+        thinkpad-nixos = nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/thinkpad-nixos/configuration.nix
+            sops-nix.nixosModules.sops
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit spicetify-nix helium; };
+                users.lennsteenbergen = import ./home;
+              };
+            }
+          ];
+        };
+
+        server = nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/server/configuration.nix
+            sops-nix.nixosModules.sops
+            copyparty.nixosModules.default
+            { nixpkgs.overlays = [ copyparty.overlays.default ]; }
+          ];
+        };
+      };
+    };
 }

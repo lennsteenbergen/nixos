@@ -27,7 +27,6 @@ in
   };
 
   networking.networkmanager = {
-    enable = true;
     ensureProfiles = {
       environmentFiles = [ config.sops.templates."wifi.env".path ];
 

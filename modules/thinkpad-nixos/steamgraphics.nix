@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   hardware.graphics = {
@@ -10,10 +10,9 @@
 
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;    dedicatedServer.openFirewall = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    mesa-demos
-  ];
+  environment.systemPackages = [ pkgs.mesa-demos ];
 }
