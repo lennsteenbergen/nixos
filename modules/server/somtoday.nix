@@ -62,11 +62,9 @@ let
 
   extraHosts = {
     # Pinned build served on the bare domain
-    "${domain}" = site "${root}/nightly/Leerling_2.28.0_18-11-2026";
+    "${domain}" = site "${root}/nightly/Leerling_2.29.0_28-11-2026";
 
-    "somtoday.${domain}" = proxy "localhost:8080";
     "graphql.${domain}"  = proxy "127.0.0.1:4000";
-    "api.${domain}"      = proxy "127.0.0.1:8090";
     "auth.${domain}"     = proxy "127.0.0.1:8091";
   };
 in

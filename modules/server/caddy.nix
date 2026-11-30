@@ -20,7 +20,11 @@
       "www.lennsteenbergen.com, lennsteenbergen.nl, www.lennsteenbergen.nl, lennsteenbergen.dev, www.lennsteenbergen.dev".extraConfig = ''
         redir https://lennsteenbergen.com{uri} permanent
       '';
-
+      "pws.lennsteenbergen.com".extraConfig = ''
+        root * /home/lennsteenbergen/PWS
+        file_server browse
+        encode zstd gzip
+      '';
       "chat.lennsteenbergen.com".extraConfig = ''
         root * /home/lennsteenbergen/sable
         file_server

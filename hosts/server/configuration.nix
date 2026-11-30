@@ -6,6 +6,7 @@
     ../../modules/common
 
     ../../modules/server/caddy.nix
+    ../../modules/server/cloudflared.nix
     ../../modules/server/continuwuity.nix
     ../../modules/server/copyparty.nix
     ../../modules/server/disks.nix
