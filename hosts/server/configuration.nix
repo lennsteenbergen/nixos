@@ -17,6 +17,7 @@
     ../../modules/server/networking.nix
     ../../modules/server/openssh.nix
     ../../modules/server/packages.nix
+    ../../modules/server/resolved.nix
     ../../modules/server/samba.nix
     ../../modules/server/somtoday.nix
     ../../modules/server/stirlingpdf.nix
