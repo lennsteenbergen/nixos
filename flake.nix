@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    continuwuity = {
+      url = "path:/home/lennsteenbergen/matrix-continuwuity";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     copyparty = {
       url = "github:9001/copyparty";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,7 +35,7 @@
     };
   };
 
-  outputs = { nixpkgs, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }:
+  outputs = { nixpkgs, continuwuity, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }:
     let
       system = "x86_64-linux";
     in
@@ -60,6 +65,10 @@
             sops-nix.nixosModules.sops
             copyparty.nixosModules.default
             { nixpkgs.overlays = [ copyparty.overlays.default ]; }
+            {
+              services.matrix-continuwuity.package =
+                continuwuity.packages.${system}.default;
+            }
           ];
         };
       };
