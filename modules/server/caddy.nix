@@ -30,15 +30,57 @@
         file_server
         encode zstd gzip
       '';
+"inloggen.nontoday.nl".extraConfig = ''
+  @allowed_origin header_regexp Origin ^https://(inloggen|leerling)\.somtoday\.nl$
 
+  @cors_preflight method OPTIONS
+  handle @cors_preflight {
+      header @allowed_origin Access-Control-Allow-Origin "{http.request.header.Origin}"
+      header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+      header Access-Control-Allow-Headers "*"
+      header Access-Control-Allow-Credentials "true"
+      respond 204
+  }
+
+  header @allowed_origin Access-Control-Allow-Origin "{http.request.header.Origin}"
+  header Access-Control-Allow-Credentials "true"
+
+  reverse_proxy https://inloggen.somtoday.nl {
+      header_up Host inloggen.somtoday.nl
+      header_up Referer "https://inloggen.somtoday.nl{http.request.uri.path}"
+      header_up Origin "https://inloggen.somtoday.nl"
+  }
+'';
+      "k3s.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy https://127.0.0.1:32080 {
+        transport http {
+          tls_insecure_skip_verify
+      }
+      }
+      '';
+      "status.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:30301
+      '';
+      "monitoring.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:30300
+      '';
+      "photos.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:30283
+      '';
       "whatsapp.lennsteenbergen.com".extraConfig = ''
         reverse_proxy 127.0.0.1:29318
       '';
-
+      "numworks.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:8642  {
+          header_up Host localhost:8642
+        }
+      '';
       "ci.lennsteenbergen.com".extraConfig = ''
         reverse_proxy 127.0.0.1:30080
       '';
-
+      "books.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:5000
+      '';
       "api.lennsteenbergen.com".extraConfig = ''
         log {
           output stderr
