@@ -8,8 +8,6 @@
       url = "path:/home/lennsteenbergen/matrix-continuwuity";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ocnix.url = "github:albertov/opencode-nix";
-    opencode.url = "github:sst/opencode";
     copyparty = {
       url = "github:9001/copyparty";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +34,7 @@
     };
   };
 
-  outputs = { nixpkgs, continuwuity, copyparty, helium, home-manager, sops-nix, spicetify-nix, ocnix, opencode, ... }:
+  outputs = { nixpkgs, continuwuity, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }:
     let
       system = "x86_64-linux";
     in
@@ -61,7 +59,6 @@
 
         server = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit opencode; };
           modules = [
             ./hosts/server/configuration.nix
             sops-nix.nixosModules.sops
@@ -71,8 +68,6 @@
               services.matrix-continuwuity.package =
                 continuwuity.packages.${system}.default;
             }
-            ocnix.nixosModules.opencode
-            { nixpkgs.overlays = [ ocnix.overlays.default ]; }
           ];
         };
       };
