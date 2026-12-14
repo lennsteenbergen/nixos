@@ -16,15 +16,11 @@
     ../../modules/server/kavita.nix
     ../../modules/server/mc-newnewserver.nix
     ../../modules/server/networking.nix
-    ../../modules/server/ollama.nix
     ../../modules/server/openssh.nix
     ../../modules/server/packages.nix
     ../../modules/server/resolved.nix
     ../../modules/server/samba.nix
     ../../modules/server/somtoday.nix
-    ../../modules/server/stirlingpdf.nix
-    ../../modules/server/vaultwarden.nix
-    ../../modules/server/virt-manager.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
