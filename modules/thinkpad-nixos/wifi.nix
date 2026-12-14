@@ -4,7 +4,7 @@ let
 in
 {
   sops = {
-    defaultSopsFile = ../../secrets/secrets.yaml;
+    defaultSopsFile = ../../secrets/wifi.yaml;
     age.keyFile = "/var/lib/sops-nix/key.txt";
 
     secrets = {
