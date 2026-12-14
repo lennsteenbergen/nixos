@@ -20,7 +20,7 @@
 
   };
 
-  outputs = { nixpkgs, continuwuity, copyparty, ... }:
+  outputs = { nixpkgs, continuwuity, copyparty, sops-nix, ... }:
     let
       system = "x86_64-linux";
     in
