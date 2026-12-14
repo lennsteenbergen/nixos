@@ -3,7 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/common
     ../../modules/server/caddy.nix
     ../../modules/server/cloudflared.nix
     ../../modules/server/continuwuity.nix
@@ -14,7 +13,7 @@
     ../../modules/server/gnupg.nix
     ../../modules/server/k3s.nix
     ../../modules/server/kavita.nix
-    ../../modules/server/mc-newnewserver.nix
+#    ../../modules/server/mc-newnewserver.nix
     ../../modules/server/networking.nix
     ../../modules/server/openssh.nix
     ../../modules/server/packages.nix
@@ -28,6 +27,36 @@
 
   networking.hostName = "server";
   programs.nix-ld.enable = true;
+
+  time.timeZone = "Europe/Amsterdam";
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "nl_NL.UTF-8";
+    LC_IDENTIFICATION = "nl_NL.UTF-8";
+    LC_MEASUREMENT = "nl_NL.UTF-8";
+    LC_MONETARY = "nl_NL.UTF-8";
+    LC_NAME = "nl_NL.UTF-8";
+    LC_NUMERIC = "nl_NL.UTF-8";
+    LC_PAPER = "nl_NL.UTF-8";
+    LC_TELEPHONE = "nl_NL.UTF-8";
+    LC_TIME = "nl_NL.UTF-8";
+  };
+
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "intl";
+  };
+  console.keyMap = "us-acentos";
+
+  users.users.lennsteenbergen = {
+    isNormalUser = true;
+    description = "Lenn Steenbergen";
+    extraGroups = [ "wheel" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEb3ZzC4yFbqNELzU1y8pXA8lVavpHK9hypAakb1v9dO openpgp:0x81A343B8"
+    ];
+  };
 
   system.stateVersion = "26.05"; # Don't change this for now
 }
