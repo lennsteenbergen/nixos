@@ -13,28 +13,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { nixpkgs, continuwuity, copyparty, helium, home-manager, sops-nix, spicetify-nix, ... }:
+  outputs = { nixpkgs, continuwuity, copyparty, ... }:
     let
       system = "x86_64-linux";
     in
@@ -45,15 +31,6 @@
           modules = [
             ./hosts/thinkpad-nixos/configuration.nix
             sops-nix.nixosModules.sops
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = { inherit spicetify-nix helium; };
-                users.lennsteenbergen = import ./home;
-              };
-            }
           ];
         };
 
