@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
 #    ../../modules/server/ai.nix
     ../../modules/server/caddy.nix
+    ../../modules/server/ci-stack.nix
     ../../modules/server/cloudflared.nix
     ../../modules/server/continuwuity.nix
     ../../modules/server/copyparty.nix
@@ -69,6 +70,23 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEb3ZzC4yFbqNELzU1y8pXA8lVavpHK9hypAakb1v9dO openpgp:0x81A343B8"
     ];
   };
+
+  # Package caches
+  nix.settings = {
+    substituters = [
+      "https://cache.nixos.org"
+      "https://cache.lennsteenbergen.com/main"
+    ];
+
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "main:8IrBkIYtzBoy38hzRGkJbxUVP4CII0KXzTQw0ZvYB0M="
+    ];
+  };
+  
+  # SOPS
+  sops.age.keyFile = "/var/lib/sops-nix/keys.txt";
   # System version
   system.stateVersion = "26.05"; # Don't change this for now
 }
+
