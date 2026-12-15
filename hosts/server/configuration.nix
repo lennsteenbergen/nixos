@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+#    ../../modules/server/ai.nix
     ../../modules/server/caddy.nix
     ../../modules/server/cloudflared.nix
     ../../modules/server/continuwuity.nix
@@ -24,10 +25,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "server";
   programs.nix-ld.enable = true;
-
+  nixpkgs.config.allowUnfree = true;
   time.timeZone = "Europe/Amsterdam";
 
   i18n.defaultLocale = "en_US.UTF-8";
