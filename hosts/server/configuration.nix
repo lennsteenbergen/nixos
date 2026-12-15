@@ -35,7 +35,7 @@
 
   # Rebuild alias
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake .#server --impure";
+    rebuild = "sudo nixos-rebuild switch --flake .#server --impure && attic push main /run/current-system";
   };
 
   # Locale
