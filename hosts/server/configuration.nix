@@ -21,15 +21,23 @@
     ../../modules/server/samba.nix
     ../../modules/server/somtoday.nix
   ];
-
+  
+  # Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  # Settings
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "server";
   programs.nix-ld.enable = true;
   nixpkgs.config.allowUnfree = true;
+
+  # Rebuild alias
+  environment.shellAliases = {
+    rebuild = "sudo nixos-rebuild switch --flake .#server --impure";
+  };
+
+  # Locale
   time.timeZone = "Europe/Amsterdam";
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -44,13 +52,15 @@
     LC_TELEPHONE = "nl_NL.UTF-8";
     LC_TIME = "nl_NL.UTF-8";
   };
-
+  
+  # Keyboard
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
   };
   console.keyMap = "us-acentos";
-
+ 
+  # User and SSH
   users.users.lennsteenbergen = {
     isNormalUser = true;
     description = "Lenn Steenbergen";
@@ -59,6 +69,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEb3ZzC4yFbqNELzU1y8pXA8lVavpHK9hypAakb1v9dO openpgp:0x81A343B8"
     ];
   };
-
+  # System version
   system.stateVersion = "26.05"; # Don't change this for now
 }

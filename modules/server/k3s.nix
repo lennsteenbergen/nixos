@@ -6,7 +6,6 @@
     enable = true;
     role = "server";
 
-    # Traefik eruit, want Caddy doet al ingress/reverse-proxy
     extraFlags = toString [
       "--disable=traefik"
       "--write-kubeconfig-mode=644"
