@@ -75,9 +75,6 @@
           header_up Host localhost:8642
         }
       '';
-      "ci.lennsteenbergen.com".extraConfig = ''
-        reverse_proxy 127.0.0.1:30080
-      '';
       "books.lennsteenbergen.com".extraConfig = ''
         reverse_proxy 127.0.0.1:5000
       '';
