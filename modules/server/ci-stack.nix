@@ -172,7 +172,7 @@ in
         type = "s3";
         region = "eu-nl-1";
         bucket = "attic";
-        endpoint = "http://127.0.0.1:9000";
+        endpoint = "https://s3.lennsteenbergen.com";
         # Credentials are supplied through the standard AWS environment
         # variables in the SOPS-rendered EnvironmentFile.
       };
