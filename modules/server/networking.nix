@@ -3,7 +3,7 @@
     useDHCP = false;
     networkmanager.enable = false;
     tempAddresses = "disabled";
-
+    resolvconf.enable = true;
     nameservers = [ "1.1.1.1" "1.0.0.1" ];
 
     interfaces.enp6s0 = {
