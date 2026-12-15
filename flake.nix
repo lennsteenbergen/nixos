@@ -26,14 +26,6 @@
     in
     {
       nixosConfigurations = {
-        thinkpad-nixos = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./hosts/thinkpad-nixos/configuration.nix
-            sops-nix.nixosModules.sops
-          ];
-        };
-
         server = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
