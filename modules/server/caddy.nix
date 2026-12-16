@@ -20,6 +20,14 @@
       "www.lennsteenbergen.com, lennsteenbergen.nl, www.lennsteenbergen.nl, lennsteenbergen.dev, www.lennsteenbergen.dev".extraConfig = ''
         redir https://lennsteenbergen.com{uri} permanent
       '';
+      "pre.nontoday.nl".extraConfig = ''
+        root * /home/lennsteenbergen/somtoday-client
+        encode zstd gzip
+
+        try_files {path} /index.html
+        file_server
+      '';
+
       "pws.lennsteenbergen.com".extraConfig = ''
         root * /home/lennsteenbergen/PWS
         file_server browse
