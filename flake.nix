@@ -17,7 +17,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs = { nixpkgs, continuwuity, copyparty, sops-nix, ... }:
@@ -37,6 +36,14 @@
               services.matrix-continuwuity.package =
                 continuwuity.packages.${system}.default;
             }
+          ];
+        };
+
+        sbook4 = nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/sbook4/configuration.nix
+            sops-nix.nixosModules.sops
           ];
         };
       };
