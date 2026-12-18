@@ -3,13 +3,13 @@
 {
   environment.systemPackages = with pkgs; [
     # School
+    fastmail-desktop
     firefox
     kdePackages.okular
     libreoffice
     hunspellDicts.en_US
     hunspellDicts.nl_NL
     obsidian
-    thunderbird
     vlc
 
     # Development
