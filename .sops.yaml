@@ -1,9 +1,9 @@
 keys:
-  - &lennsteenbergen age18jvceyh97e07u7w33d2usafkrgjynk49k4gnl6j4nj5macgacgeqtlqvt2
   - &server age1g3xdhmz52r9xjkwdw6msut0qgtj20qzf9h6uf4j696kkhvn90d8qn2l23y
+  - &sbook4 age16xe4790my465p7kfatumcj7cqv8hvr39wmmpunv3zfy3w4kf2easq7t53s
 creation_rules:
   - path_regex: secrets/[^/]+\.(yaml|env)$
     key_groups:
       - age:
-          - *lennsteenbergen
           - *server
+          - *sbook4

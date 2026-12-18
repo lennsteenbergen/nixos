@@ -16,6 +16,7 @@
     mtr
     python314
     python314Packages.pip
+    sops
     tmux
     usbutils
     vim
