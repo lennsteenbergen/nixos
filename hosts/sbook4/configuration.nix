@@ -30,7 +30,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-  
+
+  # Enable fprintd
+  services.fprintd.enable = true;  
   # Timezone
   time.timeZone = "Europe/Amsterdam";
 
