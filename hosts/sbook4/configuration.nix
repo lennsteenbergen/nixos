@@ -8,13 +8,25 @@
   imports =
     [
       ./hardware-configuration.nix
+      ../../modules/sbook4/gnupg.nix
+      ../../modules/sbook4/openssh.nix
+      ../../modules/sbook4/packages.nix
     ];
 
   # Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Settings
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  networking.hostName = "sbook4";
+  programs.nix-ld.enable = true;
+  nixpkgs.config.allowUnfree = true;
 
-  networking.hostName = "sbook4"; # Define your hostname.
+  # Rebuild alias
+  environment.shellAliases = {
+    rebuild = "sudo nixos-rebuild switch --flake .#server --impure && attic push main /run/current-system";
+  };
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -71,14 +83,26 @@
     isNormalUser = true;
     description = "Lenn Steenbergen";
     extraGroups = [ "networkmanager" "wheel" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEb3ZzC4yFbqNELzU1y8pXA8lVavpHK9hypAakb1v9dO openpgp:0x81A343B8"
     ];
   };
 
-  # Allow unfree packages
+  # Package configuration
   nixpkgs.config.allowUnfree = true;
+  nix.settings = {
+    substituters = [
+      "https://cache.nixos.org"
+      "https://cache.lennsteenbergen.com/main"
+    ];
 
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "main:8IrBkIYtzBoy38hzRGkJbxUVP4CII0KXzTQw0ZvYB0M="
+    ];
+  };
+
+
 
   # Firewall
   networking.firewall.allowedTCPPorts = [ 22 ];
