@@ -2,24 +2,36 @@
 
 {
   environment.systemPackages = with pkgs; [
-    _7zz
+    # School
+    firefox
+    kdePackages.okular
+    libreoffice-fresh
+    obsidian
+    thunderbird
+    vlc
+
+    # Development
     android-tools
     attic-client
-    curl
-    fastfetch
-    ffmpeg
-    firefox
     git
     gnupg
     kdePackages.kate
-    lm_sensors
-    mtr
     python314
     python314Packages.pip
     sops
+    vim
+    vscode
+
+    # CLI & System tools
+    _7zz
+    btop
+    curl
+    fastfetch
+    ffmpeg
+    lm_sensors
+    mtr
     tmux
     usbutils
-    vim
     wget
   ];
 }
