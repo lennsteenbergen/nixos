@@ -12,8 +12,14 @@
     virtualHosts = {
       "lennsteenbergen.com".extraConfig = ''
         root * /home/lennsteenbergen/site
+        
+        handle /open-locker* {
+          reverse_proxy localhost:3000
+        }
+    
         file_server
         encode zstd gzip
+
         redir /organisaties.json https://raw.githubusercontent.com/NONtoday/organisaties.json/refs/heads/main/organisaties.json 302
       '';
 
