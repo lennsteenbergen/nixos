@@ -3,14 +3,11 @@
 {
   environment.systemPackages = with pkgs; [
     # School
-    fastmail-desktop
-    firefox
     kdePackages.okular
     libreoffice
     hunspellDicts.en_US
     hunspellDicts.nl_NL
     obsidian
-    vlc
 
     # Development
     android-tools
@@ -35,5 +32,11 @@
     tmux
     usbutils
     wget
+
+   # Personal apps
+   (discord.override { withEquicord = true; })
+   fastmail-desktop
+   firefox
+   vlc
   ];
 }
