@@ -5,7 +5,7 @@
     # School
     firefox
     kdePackages.okular
-    libreoffice-fresh
+    libreoffice
     obsidian
     thunderbird
     vlc
