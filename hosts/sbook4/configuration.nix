@@ -8,6 +8,7 @@
   imports =
     [
       ./hardware-configuration.nix
+      ../../modules/sbook4/fprintd.nix
       ../../modules/sbook4/gnupg.nix
       ../../modules/sbook4/openssh.nix
       ../../modules/sbook4/packages.nix
@@ -31,8 +32,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Enable fprintd
-  services.fprintd.enable = true;  
   # Timezone
   time.timeZone = "Europe/Amsterdam";
 
