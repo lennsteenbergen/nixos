@@ -11,7 +11,7 @@
     firefox
     git
     gnupg
-    kate
+    kdePackages.kate
     lm_sensors
     mtr
     python314
