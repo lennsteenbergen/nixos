@@ -1,4 +1,3 @@
-# Keys come from modules/common/users.nix; port 22 opens automatically.
 {
   services.openssh = {
     enable = true;
