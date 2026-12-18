@@ -11,6 +11,7 @@
       ../../modules/sbook4/gnupg.nix
       ../../modules/sbook4/openssh.nix
       ../../modules/sbook4/packages.nix
+      ../../modules/sbook4/wifi.nix
     ];
 
   # Boot
