@@ -21,7 +21,6 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "sbook4";
   programs.nix-ld.enable = true;
-  nixpkgs.config.allowUnfree = true;
 
   # Rebuild alias
   environment.shellAliases = {
