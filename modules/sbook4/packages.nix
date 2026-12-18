@@ -34,7 +34,7 @@
     wget
 
    # Personal apps
-   discord
+   (discord.override { withEquicord = true; })
    fastmail-desktop
    firefox
    vlc
