@@ -72,6 +72,9 @@
       }
       }
       '';
+       "media.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:8096
+      '';
       "status.lennsteenbergen.com".extraConfig = ''
         reverse_proxy 127.0.0.1:30301
       '';
@@ -91,6 +94,9 @@
       '';
       "books.lennsteenbergen.com".extraConfig = ''
         reverse_proxy 127.0.0.1:5000
+      '';
+      "tv.lennsteenbergen.com".extraConfig = ''
+        reverse_proxy 127.0.0.1:9981
       '';
       "api.lennsteenbergen.com".extraConfig = ''
         log {

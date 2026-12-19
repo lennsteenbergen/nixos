@@ -13,6 +13,7 @@
     ../../modules/server/gitlab.nix
     ../../modules/server/gitlab-runner.nix
     ../../modules/server/gnupg.nix
+    ../../modules/server/jellyfin.nix
     ../../modules/server/k3s.nix
     ../../modules/server/kavita.nix
 #    ../../modules/server/mc-newnewserver.nix
