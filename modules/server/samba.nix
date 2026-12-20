@@ -32,6 +32,15 @@
         "directory mask" = "0755";
         "inherit permissions" = "yes";
       };
+      recordings {
+	path = "/mnt/2tb/jellyfin/recordings";
+        browseable = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
+        "create mask" = "0644";
+        "directory mask" = "0755";
+        "inherit permissions" = "yes";
+      };
     };
   };
 
