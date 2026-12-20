@@ -35,4 +35,17 @@
       "${automount_opts}"
     ];
   };
+
+  fileSystems."/mnt/recordings" = {
+    device = "//192.168.1.169/recordings";
+    fsType = "cifs";
+    options = let
+      automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x>
+    in [
+      "credentials=${config.sops.templates."smb-nas-credentials".path}"
+      "uid=1000"
+      "gid=100"
+      "${automount_opts}"
+    ];
+  };
 }
