@@ -8,10 +8,13 @@
   imports =
     [
       ./hardware-configuration.nix
+      ../../modules/sbook4/bluetooth.nix
       ../../modules/sbook4/fprintd.nix
       ../../modules/sbook4/gnupg.nix
+      ../../modules/sbook4/graphics.nix
       ../../modules/sbook4/openssh.nix
       ../../modules/sbook4/packages.nix
+      ../../modules/sbook4/power.nix
       ../../modules/sbook4/smb-mounts.nix
       ../../modules/sbook4/wifi.nix
     ];
@@ -27,7 +30,7 @@
 
   # Rebuild alias
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake .#server --impure && attic push main /run/current-system";
+    rebuild = "sudo nixos-rebuild switch --flake .#sbook4";
   };
 
   # Enable networking
