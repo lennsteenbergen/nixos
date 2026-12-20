@@ -30,7 +30,7 @@
 
   # Rebuild alias
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake .#sbook4";
+    rebuild = "sudo nixos-rebuild switch --flake .#sbook4 && attic push main /run/current-system";
   };
 
   # Enable networking
