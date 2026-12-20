@@ -32,7 +32,7 @@
         "directory mask" = "0755";
         "inherit permissions" = "yes";
       };
-      recordings {
+      recordings = {
 	path = "/mnt/2tb/jellyfin/recordings";
         browseable = "yes";
         "read only" = "yes";
