@@ -37,6 +37,9 @@
    (discord.override { withEquicord = true; })
    fastmail-desktop
    firefox
+   ghostty
+   mpv
+   jellyfin-desktop
    vlc
   ];
 }
