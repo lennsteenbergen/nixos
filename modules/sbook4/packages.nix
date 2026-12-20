@@ -25,10 +25,12 @@
     _7zz
     btop
     curl
+    easyeffects
     fastfetch
     ffmpeg
     lm_sensors
     mtr
+    pavucontrol
     tmux
     usbutils
     wget
